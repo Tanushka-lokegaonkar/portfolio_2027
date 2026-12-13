@@ -82,6 +82,8 @@ interface SectionChromeProps {
   onScrollNext?: () => void;
   pressLabel?: string;
   scrollLabel?: string;
+  pressPressed?: boolean;
+  showSocials?: boolean;
 }
 
 /**
@@ -92,6 +94,8 @@ export function SectionChrome({
   onScrollNext,
   pressLabel = "Press action",
   scrollLabel = "Scroll to next section",
+  pressPressed,
+  showSocials = true,
 }: SectionChromeProps) {
   const handleSocialClick = (
     event: MouseEvent<HTMLAnchorElement>,
@@ -132,29 +136,31 @@ export function SectionChrome({
       </motion.div>
 
       {/* Left social icons: horizontal row on mobile, vertical stack on tablet/desktop */}
-      <motion.nav
-        aria-label="Social links"
-        initial={{ opacity: 0, x: -12 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.55, delay: 0.1, ease: MOTION_EASE }}
-        className="absolute top-3.5 left-3.5 z-30 flex flex-row items-center gap-1.5 min-[375px]:top-4 min-[375px]:left-4 min-[375px]:gap-2.5 sm:top-[28.5%] sm:left-7 sm:flex-col sm:gap-6 md:left-9 lg:left-11"
-      >
-        {HERO_CONTENT.socialLinks.map((item) => (
-          <a
-            key={item.id}
-            href={item.href ?? "#"}
-            target={item.href ? "_blank" : undefined}
-            rel={item.href ? "noopener noreferrer" : undefined}
-            aria-label={item.label}
-            title={item.label}
-            onClick={(event) => handleSocialClick(event, item.href)}
-            className="inline-flex min-h-11 min-w-9 items-center justify-center text-[#ECE4FF]/90 transition-all duration-200 hover:scale-110 hover:text-white hover:drop-shadow-[0_0_12px_rgba(206,183,255,0.8)] focus-visible:rounded-sm sm:min-h-0 sm:min-w-0"
-          >
-            <SharedSocialGlyph id={item.id} />
-          </a>
-        ))}
-      </motion.nav>
+      {showSocials && (
+        <motion.nav
+          aria-label="Social links"
+          initial={{ opacity: 0, x: -12 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.55, delay: 0.1, ease: MOTION_EASE }}
+          className="absolute top-3.5 left-3.5 z-30 flex flex-row items-center gap-1.5 min-[375px]:top-4 min-[375px]:left-4 min-[375px]:gap-2.5 sm:top-[28.5%] sm:left-7 sm:flex-col sm:gap-6 md:left-9 lg:left-11"
+        >
+          {HERO_CONTENT.socialLinks.map((item) => (
+            <a
+              key={item.id}
+              href={item.href ?? "#"}
+              target={item.href ? "_blank" : undefined}
+              rel={item.href ? "noopener noreferrer" : undefined}
+              aria-label={item.label}
+              title={item.label}
+              onClick={(event) => handleSocialClick(event, item.href)}
+              className="inline-flex min-h-11 min-w-9 items-center justify-center text-[#ECE4FF]/90 transition-all duration-200 hover:scale-110 hover:text-white hover:drop-shadow-[0_0_12px_rgba(206,183,255,0.8)] focus-visible:rounded-sm sm:min-h-0 sm:min-w-0"
+            >
+              <SharedSocialGlyph id={item.id} />
+            </a>
+          ))}
+        </motion.nav>
+      )}
 
       {/* Bottom-left PRESS indicator */}
       <motion.div
@@ -167,6 +173,7 @@ export function SectionChrome({
         <motion.button
           type="button"
           onClick={onPressTrigger}
+          aria-pressed={pressPressed}
           aria-label={pressLabel}
           whileHover={{ scale: 1.06 }}
           whileTap={{ scale: 0.95 }}
