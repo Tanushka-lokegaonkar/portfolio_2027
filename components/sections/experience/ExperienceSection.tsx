@@ -97,7 +97,7 @@ export function ExperienceSection() {
       ref={sectionRef}
       id="experience"
       aria-label="Work Experience"
-      className="relative isolate flex h-dvh min-h-[720px] w-full flex-col justify-start overflow-hidden bg-hero-space"
+      className="relative isolate flex min-h-svh w-full flex-col justify-start overflow-x-clip overflow-y-hidden bg-hero-space lg:h-dvh lg:min-h-[720px]"
     >
       <ExperienceBackground />
 

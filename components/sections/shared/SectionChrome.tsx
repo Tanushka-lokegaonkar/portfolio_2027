@@ -1,13 +1,21 @@
 "use client";
 
-import type { MouseEvent } from "react";
+import { useId, type MouseEvent } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { HERO_CONTENT, type SocialLinkItem } from "@/data/hero";
 import { MOTION_EASE } from "@/lib/motion";
 
-function SharedSocialGlyph({ id }: { id: SocialLinkItem["id"] }) {
+export function SharedSocialGlyph({
+  id,
+  className,
+}: {
+  id: SocialLinkItem["id"];
+  className?: string;
+}) {
+  const maskId = useId();
   const sizeClass =
+    className ??
     "h-5 w-5 min-[375px]:h-[22px] min-[375px]:w-[22px] sm:h-7 sm:w-7";
 
   if (id === "github") {
@@ -45,7 +53,7 @@ function SharedSocialGlyph({ id }: { id: SocialLinkItem["id"] }) {
   return (
     <svg viewBox="0 0 24 24" className={sizeClass} fill="currentColor" aria-hidden="true">
       <defs>
-        <mask id="shared-hf-logo-mask">
+        <mask id={maskId}>
           <rect width="24" height="24" fill="black" />
           <circle cx="12" cy="10.8" r="8.4" fill="white" />
           <circle cx="9.1" cy="9.1" r="1.15" fill="black" />
@@ -72,7 +80,7 @@ function SharedSocialGlyph({ id }: { id: SocialLinkItem["id"] }) {
           </g>
         </mask>
       </defs>
-      <rect width="24" height="24" fill="currentColor" mask="url(#shared-hf-logo-mask)" />
+      <rect width="24" height="24" fill="currentColor" mask={`url(#${maskId})`} />
     </svg>
   );
 }
