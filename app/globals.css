@@ -1,26 +1,143 @@
 @import "tailwindcss";
 
+/*
+ * Design System Tokens
+ * Neutral editorial base palette ready to be mapped directly to the Figma template's
+ * exact color variables, typography, radii, and spacing once provided.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  /* Surfaces */
+  --background: #fafafa;
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-muted: #f4f4f5;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Foregrounds */
+  --foreground: #09090b;
+  --foreground-muted: #52525b;
+  --foreground-subtle: #71717a;
+
+  /* Brand / Accent */
+  --accent: #18181b;
+  --accent-foreground: #fafafa;
+  --accent-muted: #e4e4e7;
+
+  /* Borders & Rings */
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --ring: #18181b;
+
+  /* Layout & Radii */
+  --container-max: 75rem; /* 1200px */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-pill: 9999px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #09090b;
+    --surface: #111114;
+    --surface-elevated: #18181b;
+    --surface-muted: #141417;
+
+    --foreground: #fafafa;
+    --foreground-muted: #a1a1aa;
+    --foreground-subtle: #71717a;
+
+    --accent: #fafafa;
+    --accent-foreground: #09090b;
+    --accent-muted: #27272a;
+
+    --border: #27272a;
+    --border-strong: #3f3f46;
+    --ring: #fafafa;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-muted: var(--surface-muted);
+
+  --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-foreground-subtle: var(--foreground-subtle);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-muted: var(--accent-muted);
+
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-sans-family), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-family), var(--font-sans-family), ui-sans-serif, system-ui, sans-serif;
+  --font-hero-display: var(--font-hero-display-family), var(--font-display-family), sans-serif;
+  --font-hero-condensed: var(--font-hero-condensed-family), var(--font-sans-family), sans-serif;
+  --font-mono: var(--font-mono-family), ui-monospace, SFMono-Regular, monospace;
+
+  --color-hero-lavender: #ceb7ff;
+  --color-hero-space: #0b0518;
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-pill: var(--radius-pill);
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Figma-matched lavender outlined display typography with soft violet glow */
+.text-hero-outline {
+  color: rgba(24, 10, 48, 0.72);
+  -webkit-text-stroke: 1.15px #ceb7ff;
+  text-shadow:
+    0 0 14px rgba(206, 183, 255, 0.55),
+    0 0 32px rgba(139, 92, 246, 0.42);
+}
+
+@media (min-width: 768px) {
+  .text-hero-outline {
+    -webkit-text-stroke: 1.5px #ceb7ff;
+  }
+}
+
+.text-hero-open-prompt {
+  color: rgba(15, 25, 65, 0.52);
+  -webkit-text-stroke: 1.2px #ece5ff;
+  text-shadow:
+    0 0 12px rgba(206, 183, 255, 0.65),
+    0 0 24px rgba(56, 189, 248, 0.35);
 }
