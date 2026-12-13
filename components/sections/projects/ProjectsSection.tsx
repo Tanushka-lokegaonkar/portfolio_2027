@@ -95,7 +95,7 @@ export function ProjectsSection() {
       ref={sectionRef}
       id="projects"
       aria-label="Projects"
-      className="relative flex min-h-[640px] w-full flex-col justify-start overflow-hidden bg-hero-space min-[390px]:min-h-dvh lg:h-dvh lg:min-h-[720px]"
+      className="relative isolate flex min-h-svh w-full flex-col justify-start overflow-x-clip overflow-y-hidden bg-hero-space lg:h-dvh lg:min-h-[720px]"
     >
       <ProjectsBackground />
 

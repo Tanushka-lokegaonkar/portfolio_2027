@@ -125,7 +125,7 @@ export function SectionChrome({
         <a
           href={HERO_CONTENT.contactHref}
           onClick={handleContactClick}
-          className="font-hero-condensed inline-flex min-h-10 items-center px-1 text-base font-bold tracking-[0.06em] text-white uppercase transition-all duration-200 hover:text-hero-lavender hover:drop-shadow-[0_0_12px_rgba(206,183,255,0.75)] min-[375px]:text-lg sm:min-h-0 sm:px-0 sm:text-xl md:text-[1.45rem]"
+          className="font-hero-condensed inline-flex min-h-11 items-center px-1 text-base font-bold tracking-[0.06em] text-white uppercase transition-all duration-200 hover:text-hero-lavender hover:drop-shadow-[0_0_12px_rgba(206,183,255,0.75)] min-[375px]:text-lg sm:min-h-0 sm:px-0 sm:text-xl md:text-[1.45rem]"
         >
           {HERO_CONTENT.contactLabel}
         </a>
@@ -149,7 +149,7 @@ export function SectionChrome({
             aria-label={item.label}
             title={item.label}
             onClick={(event) => handleSocialClick(event, item.href)}
-            className="inline-flex min-h-10 min-w-9 items-center justify-center text-[#ECE4FF]/90 transition-all duration-200 hover:scale-110 hover:text-white hover:drop-shadow-[0_0_12px_rgba(206,183,255,0.8)] focus-visible:rounded-sm sm:min-h-0 sm:min-w-0"
+            className="inline-flex min-h-11 min-w-9 items-center justify-center text-[#ECE4FF]/90 transition-all duration-200 hover:scale-110 hover:text-white hover:drop-shadow-[0_0_12px_rgba(206,183,255,0.8)] focus-visible:rounded-sm sm:min-h-0 sm:min-w-0"
           >
             <SharedSocialGlyph id={item.id} />
           </a>

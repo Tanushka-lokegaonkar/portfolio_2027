@@ -60,7 +60,12 @@ function GitHubIcon() {
 
 /**
  * Projects interactive stage: left/right arrow carousel controls, clickable Earth dome,
- * thumbs-up astronaut, "CLICK TO OPEN" prompt, and corner-bracketed project details panel.
+ * thumbs-up astronaut anchored to Earth's curve, "CLICK TO OPEN" prompt, and
+ * corner-bracketed project details panel.
+ *
+ * On mobile/tablet (< lg), the open details panel flows naturally above the Earth &
+ * astronaut stage so content never clips or collides with the astronaut or indicators.
+ * On desktop (lg+), it preserves the Figma overlay composition over Earth.
  */
 export function ProjectsEarthStage({
   activeProject,
@@ -72,7 +77,7 @@ export function ProjectsEarthStage({
   const prefersReducedMotion = Boolean(useReducedMotion());
 
   return (
-    <>
+    <div className="relative z-10 flex w-full flex-1 flex-col items-center justify-start lg:justify-end">
       {/* Left carousel arrow (minimum 44x44px touch target) */}
       <motion.button
         type="button"
@@ -80,7 +85,7 @@ export function ProjectsEarthStage({
         aria-label="Previous project"
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.94 }}
-        className="absolute top-[40%] left-1.5 z-30 flex min-h-11 min-w-11 -translate-y-1/2 cursor-pointer items-center justify-center border-0 bg-transparent p-2 transition-[filter] duration-200 hover:drop-shadow-[0_0_14px_rgba(206,183,255,0.85)] focus-visible:rounded-md min-[375px]:left-2.5 sm:top-1/2 sm:left-6 md:left-10"
+        className="absolute top-[36%] left-1 z-30 flex min-h-11 min-w-11 -translate-y-1/2 cursor-pointer items-center justify-center border-0 bg-transparent p-2 transition-[filter] duration-200 hover:drop-shadow-[0_0_14px_rgba(206,183,255,0.85)] focus-visible:rounded-md min-[375px]:left-2 sm:top-1/2 sm:left-6 md:left-10"
       >
         <Image
           src="/images/projects/arrow-left.svg"
@@ -99,7 +104,7 @@ export function ProjectsEarthStage({
         aria-label="Next project"
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.94 }}
-        className="absolute top-[40%] right-1.5 z-30 flex min-h-11 min-w-11 -translate-y-1/2 cursor-pointer items-center justify-center border-0 bg-transparent p-2 transition-[filter] duration-200 hover:drop-shadow-[0_0_14px_rgba(206,183,255,0.85)] focus-visible:rounded-md min-[375px]:right-2.5 sm:top-1/2 sm:right-6 md:right-10"
+        className="absolute top-[36%] right-1 z-30 flex min-h-11 min-w-11 -translate-y-1/2 cursor-pointer items-center justify-center border-0 bg-transparent p-2 transition-[filter] duration-200 hover:drop-shadow-[0_0_14px_rgba(206,183,255,0.85)] focus-visible:rounded-md min-[375px]:right-2 sm:top-1/2 sm:right-6 md:right-10"
       >
         <Image
           src="/images/projects/arrow-right.svg"
@@ -111,9 +116,108 @@ export function ProjectsEarthStage({
         />
       </motion.button>
 
-      {/* Bottom-center Earth stage */}
-      <div className="pointer-events-none absolute inset-x-0 -bottom-[5px] z-10 flex w-full justify-center">
-        <div className="relative flex w-[195vw] max-w-[1680px] flex-col items-center sm:w-[148vw] md:w-[122vw] lg:w-[102vw]">
+      {/* Open state: Project details panel (in-flow above Earth on < lg; overlaid on Earth at lg+) */}
+      {isDetailsOpen && (
+        <div className="pointer-events-none relative z-30 mt-3 -mb-6 flex w-full justify-center px-13 min-[375px]:mt-4 min-[375px]:px-14 sm:px-20 lg:pointer-events-none lg:absolute lg:inset-x-0 lg:bottom-[15%] lg:my-0 lg:px-4">
+          <motion.div
+            role="region"
+            aria-label={`${activeProject.title} details`}
+            initial={{ opacity: 0, y: 10, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.35, ease: MOTION_EASE }}
+            className="pointer-events-auto relative w-full max-w-[540px] lg:w-[660px] lg:max-w-[660px]"
+          >
+            {/* Desktop only: Astronaut standing centrally on the panel's top edge */}
+            <div className="pointer-events-none absolute bottom-full left-1/2 z-20 mb-[1px] hidden w-[80px] -translate-x-1/2 lg:block">
+              <StandingProjectsAstronaut reducedMotion={prefersReducedMotion} />
+            </div>
+
+            {/* Top-left decorative corner bracket */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-1.5 -left-1.5 z-20 h-7 w-8 overflow-hidden sm:-top-2.5 sm:-left-2.5 sm:h-9 sm:w-10"
+            >
+              <Image
+                src="/images/hero/corner-brackets.svg"
+                alt=""
+                width={884}
+                height={367}
+                className="h-[180px] w-[434px] max-w-none select-none sm:h-[224px] sm:w-[540px]"
+              />
+            </div>
+
+            {/* Bottom-right decorative corner bracket */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-1.5 -bottom-1.5 z-20 h-7 w-8 overflow-hidden sm:-right-2.5 sm:-bottom-2.5 sm:h-9 sm:w-10"
+            >
+              <Image
+                src="/images/hero/corner-brackets.svg"
+                alt=""
+                width={884}
+                height={367}
+                className="absolute right-0 bottom-0 h-[180px] w-[434px] max-w-none select-none sm:h-[224px] sm:w-[540px]"
+              />
+            </div>
+
+            {/* Translucent dark-blue glass project details container */}
+            <div className="relative border border-hero-lavender/45 bg-[#0d1536]/75 px-4 py-3.5 text-center shadow-[0_8px_24px_rgba(6,10,28,0.4)] backdrop-blur-md min-[375px]:px-5 min-[375px]:py-4 sm:px-7 sm:py-4.5 md:px-9 md:py-5">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeProject.id}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.22, ease: MOTION_EASE }}
+                  className="flex flex-col items-center"
+                >
+                  {/* GitHub link (Project 1 only) or Status Badge (Projects 2 & 3) */}
+                  {activeProject.githubUrl ? (
+                    <a
+                      href={activeProject.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-9 items-center gap-2 rounded-full border border-hero-lavender/50 bg-[#CEB7FF]/12 px-3.5 py-1 font-sans text-xs font-medium text-[#EDE5FF] transition-all duration-200 hover:border-hero-lavender hover:bg-[#CEB7FF]/25 hover:text-white hover:shadow-[0_0_12px_rgba(206,183,255,0.4)]"
+                    >
+                      <GitHubIcon />
+                      <span>GitHub Repository</span>
+                      <ExternalLink className="h-3 w-3 opacity-80" aria-hidden="true" />
+                    </a>
+                  ) : activeProject.statusBadge ? (
+                    <span className="inline-flex items-center rounded-full border border-hero-lavender/40 bg-[#CEB7FF]/12 px-3.5 py-1 font-sans text-[11px] font-medium tracking-wide text-[#EDE5FF] uppercase sm:text-xs">
+                      {activeProject.statusBadge}
+                    </span>
+                  ) : null}
+
+                  {/* Description */}
+                  <p className="mt-2.5 font-sans text-xs leading-[1.55] font-normal text-white/95 sm:text-[13.5px] md:text-[15px]">
+                    {activeProject.description}
+                  </p>
+
+                  {/* Technology tags */}
+                  <ul
+                    aria-label="Technologies used"
+                    className="mt-3 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2"
+                  >
+                    {activeProject.technologies.map((tech) => (
+                      <li
+                        key={tech}
+                        className="rounded-full border border-[#CEB7FF]/35 bg-[#182148]/65 px-2.5 py-0.5 font-sans text-[10.5px] font-medium text-[#EDE5FF] sm:text-xs"
+                      >
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </motion.div>
+        </div>
+      )}
+
+      {/* Bottom-center Earth & Astronaut stage (always anchored to section bottom) */}
+      <div className="pointer-events-none relative z-10 mt-auto flex w-full justify-center lg:absolute lg:inset-x-0 lg:-bottom-[5px] lg:mt-0">
+        <div className="relative -mb-[5px] flex w-[168vw] max-w-[1680px] flex-col items-center min-[375px]:w-[165vw] sm:w-[138vw] md:w-[118vw] lg:mb-0 lg:w-[102vw]">
           <motion.div
             animate={prefersReducedMotion ? undefined : { y: [0, -4, 0] }}
             transition={
@@ -127,16 +231,14 @@ export function ProjectsEarthStage({
             }
             className="relative w-full"
           >
-            {/* Closed state: Astronaut standing on Earth's upper curved edge */}
-            {!isDetailsOpen && (
-              <motion.div
-                layoutId="projects-astronaut"
-                transition={{ duration: 0.4, ease: MOTION_EASE }}
-                className="pointer-events-none absolute bottom-[52.2%] left-[50.46%] z-20 w-[8.5%] max-w-[94px] min-w-[52px] -translate-x-1/2 sm:w-[7.6%] md:w-[6.6%] lg:w-[6%]"
-              >
-                <StandingProjectsAstronaut reducedMotion={prefersReducedMotion} />
-              </motion.div>
-            )}
+            {/* Astronaut anchored to Earth's upper curved edge (hidden on desktop only when panel overlay is open) */}
+            <div
+              className={`pointer-events-none absolute bottom-[52.2%] left-[50.46%] z-20 w-[9.2%] max-w-[94px] min-w-[50px] -translate-x-1/2 sm:w-[7.6%] md:w-[6.6%] lg:w-[6%] ${
+                isDetailsOpen ? "lg:hidden" : ""
+              }`}
+            >
+              <StandingProjectsAstronaut reducedMotion={prefersReducedMotion} />
+            </div>
 
             {/* Clickable Earth dome */}
             <button
@@ -174,7 +276,7 @@ export function ProjectsEarthStage({
                   alt={PROJECTS_CONTENT.earthAlt}
                   width={1728}
                   height={862}
-                  sizes="(min-width: 1024px) 102vw, (min-width: 768px) 122vw, (min-width: 640px) 148vw, 195vw"
+                  sizes="(min-width: 1024px) 102vw, (min-width: 768px) 118vw, (min-width: 640px) 138vw, 168vw"
                   style={{
                     maskImage:
                       "radial-gradient(37.78% 75.72% at 50.46% 121.69%, #000 99.3%, transparent 100%)",
@@ -187,9 +289,9 @@ export function ProjectsEarthStage({
             </button>
           </motion.div>
 
-          {/* Closed ("CLICK TO OPEN") vs Open (Corner-bracketed Project Details Panel) */}
-          {!isDetailsOpen ? (
-            <div className="pointer-events-none absolute inset-x-0 bottom-[68px] z-30 flex justify-center px-4 sm:bottom-[15%] md:bottom-[16%]">
+          {/* Closed ("CLICK TO OPEN") prompt centered on Earth */}
+          {!isDetailsOpen && (
+            <div className="pointer-events-none absolute inset-x-0 bottom-[42px] z-30 flex justify-center px-4 min-[375px]:bottom-[50px] sm:bottom-[15%] md:bottom-[16%]">
               <motion.button
                 type="button"
                 onClick={onToggleDetails}
@@ -198,7 +300,7 @@ export function ProjectsEarthStage({
                 transition={{ duration: 0.28, ease: MOTION_EASE }}
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.97 }}
-                className="pointer-events-auto relative cursor-pointer px-6 py-3 text-center sm:px-9 sm:py-4"
+                className="pointer-events-auto relative cursor-pointer px-6 py-2.5 text-center sm:px-9 sm:py-4"
               >
                 <span
                   aria-hidden="true"
@@ -215,109 +317,9 @@ export function ProjectsEarthStage({
                 </span>
               </motion.button>
             </div>
-          ) : (
-            <div className="pointer-events-none absolute inset-x-0 bottom-[92px] z-30 flex justify-center px-4 min-[375px]:bottom-[96px] sm:bottom-[19%] md:bottom-[20%] lg:bottom-[15%]">
-              <motion.div
-                role="region"
-                aria-label={`${activeProject.title} details`}
-                initial={{ opacity: 0, y: 10, scale: 0.97 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ duration: 0.35, ease: MOTION_EASE }}
-                className="pointer-events-auto relative w-[76vw] max-w-[660px] min-[375px]:w-[78vw] sm:w-[68vw] md:w-[64vw] lg:w-[660px]"
-              >
-                {/* Astronaut standing centrally on the panel's top edge */}
-                <motion.div
-                  layoutId="projects-astronaut"
-                  transition={{ duration: 0.4, ease: MOTION_EASE }}
-                  className="pointer-events-none absolute bottom-full left-1/2 z-20 mb-[1px] w-[48px] -translate-x-1/2 min-[375px]:w-[54px] sm:w-[68px] md:w-[76px] lg:w-[80px]"
-                >
-                  <StandingProjectsAstronaut reducedMotion={prefersReducedMotion} />
-                </motion.div>
-
-                {/* Top-left decorative corner bracket */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -top-1.5 -left-1.5 z-20 h-7 w-8 overflow-hidden sm:-top-2.5 sm:-left-2.5 sm:h-9 sm:w-10"
-                >
-                  <Image
-                    src="/images/hero/corner-brackets.svg"
-                    alt=""
-                    width={884}
-                    height={367}
-                    className="h-[180px] w-[434px] max-w-none select-none sm:h-[224px] sm:w-[540px]"
-                  />
-                </div>
-
-                {/* Bottom-right decorative corner bracket */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-1.5 -bottom-1.5 z-20 h-7 w-8 overflow-hidden sm:-right-2.5 sm:-bottom-2.5 sm:h-9 sm:w-10"
-                >
-                  <Image
-                    src="/images/hero/corner-brackets.svg"
-                    alt=""
-                    width={884}
-                    height={367}
-                    className="absolute right-0 bottom-0 h-[180px] w-[434px] max-w-none select-none sm:h-[224px] sm:w-[540px]"
-                  />
-                </div>
-
-                {/* Translucent dark-blue glass project details container */}
-                <div className="relative border border-hero-lavender/45 bg-[#0d1536]/72 px-4 py-3.5 text-center shadow-[0_8px_24px_rgba(6,10,28,0.4)] backdrop-blur-md min-[375px]:px-5 min-[375px]:py-4 sm:px-7 sm:py-4.5 md:px-9 md:py-5">
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={activeProject.id}
-                      initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -6 }}
-                      transition={{ duration: 0.22, ease: MOTION_EASE }}
-                      className="flex flex-col items-center"
-                    >
-                      {/* GitHub link (Project 1 only) or Status Badge (Projects 2 & 3) */}
-                      {activeProject.githubUrl ? (
-                        <a
-                          href={activeProject.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex min-h-8 items-center gap-2 rounded-full border border-hero-lavender/50 bg-[#CEB7FF]/12 px-3.5 py-1 font-sans text-xs font-medium text-[#EDE5FF] transition-all duration-200 hover:border-hero-lavender hover:bg-[#CEB7FF]/25 hover:text-white hover:shadow-[0_0_12px_rgba(206,183,255,0.4)]"
-                        >
-                          <GitHubIcon />
-                          <span>GitHub Repository</span>
-                          <ExternalLink className="h-3 w-3 opacity-80" aria-hidden="true" />
-                        </a>
-                      ) : activeProject.statusBadge ? (
-                        <span className="inline-flex items-center rounded-full border border-hero-lavender/40 bg-[#CEB7FF]/12 px-3.5 py-1 font-sans text-[11px] font-medium tracking-wide text-[#EDE5FF] uppercase sm:text-xs">
-                          {activeProject.statusBadge}
-                        </span>
-                      ) : null}
-
-                      {/* Description */}
-                      <p className="mt-2.5 font-sans text-[11.5px] leading-[1.52] font-normal text-white/95 min-[375px]:text-[12px] min-[375px]:leading-[1.55] sm:text-[13.5px] md:text-[15px]">
-                        {activeProject.description}
-                      </p>
-
-                      {/* Technology tags */}
-                      <ul
-                        aria-label="Technologies used"
-                        className="mt-3 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2"
-                      >
-                        {activeProject.technologies.map((tech) => (
-                          <li
-                            key={tech}
-                            className="rounded-full border border-[#CEB7FF]/35 bg-[#182148]/65 px-2.5 py-0.5 font-sans text-[10.5px] font-medium text-[#EDE5FF] sm:text-xs"
-                          >
-                            {tech}
-                          </li>
-                        ))}
-                      </ul>
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
-              </motion.div>
-            </div>
           )}
         </div>
       </div>
-    </>
+    </div>
   );
 }

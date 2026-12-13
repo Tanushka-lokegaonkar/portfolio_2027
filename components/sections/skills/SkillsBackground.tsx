@@ -19,7 +19,7 @@ export function SkillsBackground() {
           alt=""
           fill
           sizes="100vw"
-          className="object-cover object-top brightness-[0.66] contrast-[1.08] saturate-[1.15] select-none"
+          className="object-cover object-[35%_top] sm:object-top brightness-[0.66] contrast-[1.08] saturate-[1.15] select-none"
         />
       </div>
 

@@ -43,7 +43,7 @@ function StandingAstronaut({ reducedMotion }: { reducedMotion: boolean }) {
 }
 
 /**
- * Phase 2 Skills section recreating the Figma alien landscape, 4-column skill grid,
+ * Phase 2 Skills section recreating the Figma alien landscape, responsive skill grid,
  * lower-center Earth, standing astronaut, and shared navigation chrome.
  */
 export function SkillsSection() {
@@ -91,7 +91,7 @@ export function SkillsSection() {
 
       {/* Lower-center Earth backdrop */}
       <div className="pointer-events-none absolute inset-x-0 -bottom-[5px] z-10 flex w-full justify-center">
-        <div className="relative flex w-[195vw] max-w-[1680px] flex-col items-center sm:w-[148vw] md:w-[122vw] lg:w-[102vw]">
+        <div className="relative flex w-[165vw] max-w-[1680px] flex-col items-center min-[375px]:w-[160vw] sm:w-[132vw] md:w-[116vw] lg:w-[102vw]">
           <motion.div
             animate={prefersReducedMotion ? undefined : { y: [0, -4, 0] }}
             transition={
@@ -128,7 +128,7 @@ export function SkillsSection() {
                 alt={SKILLS_CONTENT.earthAlt}
                 width={1728}
                 height={862}
-                sizes="(min-width: 1024px) 102vw, (min-width: 768px) 122vw, (min-width: 640px) 148vw, 195vw"
+                sizes="(min-width: 1024px) 102vw, (min-width: 768px) 116vw, (min-width: 640px) 132vw, 165vw"
                 style={{
                   maskImage:
                     "radial-gradient(37.78% 75.72% at 50.46% 121.69%, #000 99.3%, transparent 100%)",
@@ -142,9 +142,9 @@ export function SkillsSection() {
         </div>
       </div>
 
-      {/* Desktop standing astronaut layered in front of Earth (z-30) in the center column gap */}
-      <div className="pointer-events-none absolute inset-x-0 -bottom-[5px] z-30 hidden w-full justify-center lg:flex">
-        <div className="relative flex w-[102vw] max-w-[1680px] flex-col items-center">
+      {/* Standing astronaut anchored directly to Earth's upper curved edge across all viewports */}
+      <div className="pointer-events-none absolute inset-x-0 -bottom-[5px] z-30 flex w-full justify-center">
+        <div className="relative flex w-[165vw] max-w-[1680px] flex-col items-center min-[375px]:w-[160vw] sm:w-[132vw] md:w-[116vw] lg:w-[102vw]">
           <motion.div
             animate={prefersReducedMotion ? undefined : { y: [0, -4, 0] }}
             transition={
@@ -163,7 +163,7 @@ export function SkillsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.55, delay: 0.15, ease: MOTION_EASE }}
-              className="pointer-events-none absolute bottom-[52.2%] left-[50.46%] w-[5.8%] max-w-[70px] min-w-[56px] -translate-x-1/2"
+              className="pointer-events-none absolute bottom-[52.2%] left-[50.46%] w-[9.2%] max-w-[70px] min-w-[48px] -translate-x-1/2 sm:w-[7.2%] md:w-[7%] lg:w-[5.8%] lg:min-w-[56px]"
             >
               <StandingAstronaut reducedMotion={prefersReducedMotion} />
             </motion.div>
@@ -171,19 +171,8 @@ export function SkillsSection() {
         </div>
       </div>
 
-      {/* Main foreground content: mobile/tablet astronaut clear above cards + skill grid */}
-      <div className="relative z-20 flex flex-1 flex-col items-center px-4 pb-24 sm:px-20 sm:pb-28 md:px-24 lg:mt-auto lg:flex-none lg:px-28 lg:pb-16 xl:pb-20">
-        {/* Mobile & tablet astronaut positioned cleanly above the grid so it never overlaps card text */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, ease: MOTION_EASE }}
-          className="mt-5 mb-3 w-[62px] sm:mt-6 sm:mb-4 sm:w-[74px] lg:hidden"
-        >
-          <StandingAstronaut reducedMotion={prefersReducedMotion} />
-        </motion.div>
-
+      {/* Skill grid with bottom clearance on mobile/tablet so Earth & astronaut never overlap cards */}
+      <div className="relative z-20 mt-6 flex flex-1 flex-col items-center px-4 pb-[220px] min-[375px]:pb-[245px] min-[430px]:pb-[270px] sm:mt-8 sm:px-16 sm:pb-[290px] md:px-28 md:pb-[330px] lg:mt-auto lg:flex-none lg:px-28 lg:pb-16 xl:pb-20">
         <SkillsGrid pulseKey={pulseKey} />
       </div>
     </section>
